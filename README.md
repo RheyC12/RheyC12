@@ -15,7 +15,7 @@ I use AI as a development accelerator, not a substitute for engineering fundamen
 
 | Engineering evidence | Business impact and recognition |
 | --- | --- |
-| **65 passing automated tests** across the SK Portal portfolio edition | Original SK platform supports a registry of **563 registered youth** |
+| **95 passing automated test cases** across three portfolio projects, plus Dalumat's separate browser workflow | Original SK platform supports a registry of **563 registered youth** |
 | **2,154 SKUs** covered by an inventory reporting system | Estimated **60% reduction** in manual reporting effort |
 | **BS Information Technology, Cum Laude** | **PSITE Region 3 Most Outstanding ITE Student Excellence Award (2026)** |
 
@@ -63,6 +63,27 @@ A local-first enterprise evidence and controls-review application, independently
 
 [Source code, architecture and setup](https://github.com/RheyC12/dalumat-compliance-demo) · [Workflow screenshots](https://github.com/RheyC12/dalumat-compliance-demo/tree/main/docs/screenshots) · [Post-merge CI](https://github.com/RheyC12/dalumat-compliance-demo/actions/runs/47086978814)
 
+### Business Automation Lab
+
+A local-first automation engineering lab demonstrating four business workflows: lead qualification, meeting assistance, customer support routing, and failure recovery. All external integrations are simulated, and the deterministic AI fixture is not a live LLM.
+
+**TypeScript · Node.js 22 · Express · SQLite · Zod · Playwright**
+
+[![Automation Lab CI](https://github.com/RheyC12/business-automation-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RheyC12/business-automation-lab/actions)
+
+<img src="https://raw.githubusercontent.com/RheyC12/business-automation-lab/main/screenshots/dashboard.png" alt="Business Automation Lab dashboard showing synthetic workflow execution" width="800">
+
+- Workflow-scoped idempotency keys, canonical payload fingerprints and conflicting-request rejection.
+- Atomic SQLite writes for simulated CRM records, notifications and execution history.
+- Executable mock-service retries with bounded exponential backoff and Retry-After handling.
+- Original-input failed-job replay, replay audit history and duplicate-side-effect prevention.
+- Structured meeting output validation, fictional knowledge-base references and human escalation.
+- Local-only execution, isolated storage, redacted displayed logs and responsive workflow inspection.
+
+**Verified December 2026:** 20 unit/API tests and 1 browser integration test passed with no failures or skips. Lint, type checking, build, dependency audit and post-merge CI passed. The n8n workflow example and Make.com module guide are documentation and have not been executed on their respective platforms.
+
+[Source code and setup](https://github.com/RheyC12/business-automation-lab) · [Architecture and API](https://github.com/RheyC12/business-automation-lab/blob/main/docs/architecture.md) · [Engineering case study](https://github.com/RheyC12/business-automation-lab/blob/main/docs/case-study.md) · [Post-merge CI](https://github.com/RheyC12/business-automation-lab/actions/runs/47104176317)
+
 ### Selected client and business projects
 
 | Project | Contribution |
@@ -89,7 +110,7 @@ Private client and operational code remains private. See my [professional portfo
 | Languages | TypeScript, JavaScript, Python, PHP, Java, C++, SQL |
 | Frontend | React, HTML, CSS, Tailwind CSS, Vite |
 | Backend and integrations | Node.js, Express, REST APIs, JWT, webhooks, JSON |
-| Databases | PostgreSQL, PGlite, MySQL, MongoDB, Prisma |
+| Databases | PostgreSQL, PGlite, SQLite, MySQL, MongoDB, Prisma |
 | AI-assisted engineering | Claude Code, OpenAI Codex, ChatGPT, Gemini API |
 | Automation | n8n, Make.com, GoHighLevel, Google Apps Script |
 | Quality and developer tools | Node.js test runner, Playwright, Git, GitHub Actions, VS Code |
