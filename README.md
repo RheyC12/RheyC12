@@ -43,13 +43,32 @@ My flagship full-stack civic technology project. The original operational applic
 
 [Frontend repository](https://github.com/RheyC12/sk-governance-portal-frontend) · [Backend repository](https://github.com/RheyC12/sk-governance-portal-backend) · [API documentation](https://github.com/RheyC12/sk-governance-portal-backend/blob/main/docs/api.md) · [Reliability case study](https://github.com/RheyC12/sk-governance-portal-backend/blob/main/docs/reliability-case-study.md)
 
+### Dalumat Compliance Demo
+
+A local-first enterprise evidence and controls-review application, independently implemented with fictional organizations, personnel, controls and evidence. It is a portfolio demonstration, not a certified compliance service.
+
+**TypeScript · Express 5 · Node.js 22 · PGlite (embedded PostgreSQL) · Playwright · ESLint**
+
+[![Dalumat CI](https://github.com/RheyC12/dalumat-compliance-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RheyC12/dalumat-compliance-demo/actions)
+
+<img src="https://raw.githubusercontent.com/RheyC12/dalumat-compliance-demo/main/docs/screenshots/dashboard.png" alt="Dalumat compliance dashboard with fictional assessment records" width="800">
+
+- Organization-scoped authorization, reviewer/client workflows, and protected evidence uploads.
+- Transactional revision allocation, idempotent upload retries, SHA-256 integrity verification and rollback cleanup.
+- Corrective actions, replacement evidence, verified finding closure and deterministic access reconciliation.
+- Repeatable-read report snapshots, historical JSON export and print-ready HTML.
+- Loopback-only runtime, isolated local storage and reproducible setup without Docker or paid services.
+
+**Verified December 2026:** 9 integration tests passed with no failures or skips; a separate real browser workflow passed from evidence submission through finding closure and immutable report verification, including tenant separation and mobile layout. Lint, type checking, build, dependency audit and post-merge CI passed.
+
+[Source code, architecture and setup](https://github.com/RheyC12/dalumat-compliance-demo) · [Workflow screenshots](https://github.com/RheyC12/dalumat-compliance-demo/tree/main/docs/screenshots) · [Post-merge CI](https://github.com/RheyC12/dalumat-compliance-demo/actions/runs/47086978814)
+
 ### Selected client and business projects
 
 | Project | Contribution |
 | --- | --- |
 | [Fix Land — Canada](https://fixland.ca/) | Construction and renovation website with service pages, project showcases, and quote requests. |
 | [Pinoy Tourism](https://pinoytourism.com/) | Travel agency website with destination information, holiday packages, and quotation requests. |
-| Dalumat IT Compliance & Evidence Management | AI-assisted prototype for evidence tracking, revision history, reviewer feedback, access reconciliation, and reporting; 12 tests passed during prototype development. |
 | Markenburg Inventory Reporting System | Internship project covering 2,154 SKUs across a 41-sheet Excel reporting system; also developed a browser-based materials receiving tool. |
 
 Private client and operational code remains private. See my [professional portfolio](https://rheyverunque-portfolio.vercel.app/) for additional project context.
@@ -67,10 +86,10 @@ Private client and operational code remains private. See my [professional portfo
 
 | Area | Technologies |
 | --- | --- |
-| Languages | JavaScript, Python, PHP, Java, C++, SQL |
+| Languages | TypeScript, JavaScript, Python, PHP, Java, C++, SQL |
 | Frontend | React, HTML, CSS, Tailwind CSS, Vite |
 | Backend and integrations | Node.js, Express, REST APIs, JWT, webhooks, JSON |
-| Databases | PostgreSQL, MySQL, MongoDB, Prisma |
+| Databases | PostgreSQL, PGlite, MySQL, MongoDB, Prisma |
 | AI-assisted engineering | Claude Code, OpenAI Codex, ChatGPT, Gemini API |
 | Automation | n8n, Make.com, GoHighLevel, Google Apps Script |
 | Quality and developer tools | Node.js test runner, Playwright, Git, GitHub Actions, VS Code |
