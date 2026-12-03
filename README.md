@@ -1,143 +1,146 @@
 <h1 align="center">Rhey Christian S. Verunque</h1>
-<p align="center"><strong>AI-Assisted Software Developer · Full-Stack Development · Business Automation</strong></p>
-<p align="center">Philippines · BS Information Technology, Cum Laude · Open to software engineering opportunities</p>
+<p align="center"><strong>AI-Assisted Software Developer | Full-Stack Development | AI & Business Automation</strong></p>
+<p align="center">Philippines · BS Information Technology, Cum Laude · Open to software engineering and automation opportunities</p>
 
 <p align="center">
-  <a href="https://rheyverunque-portfolio.vercel.app/"><img alt="Professional portfolio" src="https://img.shields.io/badge/Portfolio-Explore_my_work-18334F?style=for-the-badge"></a>
+  <a href="https://rheyverunque-portfolio.vercel.app/"><img alt="Professional portfolio" src="https://img.shields.io/badge/Portfolio-View_my_work-18334F?style=for-the-badge"></a>
   <a href="https://www.linkedin.com/in/rhey-c10/"><img alt="LinkedIn profile" src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
 </p>
 
 ## About me
 
-I build practical software and intelligent automation solutions for real business and operational challenges. Since 2023, I have worked on freelance and project-based development, combining full-stack applications, client websites, data analytics, robotics, and business process automation.
+I build reliable software and automation for practical business and operational problems. My experience spans freelance web development, civic technology, inventory analytics, AI-assisted development, business process automation, and robotics.
 
-I use AI as a development accelerator, not a substitute for engineering fundamentals: I understand requirements, review generated code, investigate defects, validate behavior, and document the systems I deliver.
+I use AI to accelerate implementation while retaining responsibility for requirements, architecture, code review, debugging, security boundaries, testing, and documentation.
 
 | Engineering evidence | Business impact and recognition |
 | --- | --- |
-| **95 passing automated test cases** across three portfolio projects, plus Dalumat's separate browser workflow | Original SK platform supports a registry of **563 registered youth** |
-| **2,154 SKUs** covered by an inventory reporting system | Estimated **60% reduction** in manual reporting effort |
-| **BS Information Technology, Cum Laude** | **PSITE Region 3 Most Outstanding ITE Student Excellence Award (2026)** |
+| **4 engineering projects / 5 public project repositories** | Original SK platform supports a registry of **563 registered youth** |
+| **123 passing automated test cases**, plus Dalumat's separate browser workflow | Inventory reporting covering **2,154 SKUs**; estimated **60% reduction** in manual reporting effort |
+| **BS Information Technology, Cum Laude** | **PSITE Region 3 Most Outstanding ITE Student Excellence Award (2026)**; national and international robotics achievements |
 
 ## Featured engineering projects
 
-### SK Digital Youth & Governance Portal
+| Project | Engineering focus | Verified test evidence |
+| --- | --- | --- |
+| [SK Governance Portal — Frontend](https://github.com/RheyC12/sk-governance-portal-frontend) · [Backend](https://github.com/RheyC12/sk-governance-portal-backend) | Full-stack civic services, REST API, PostgreSQL, QR workflows | 65 passing cases |
+| [Dalumat Compliance Demo](https://github.com/RheyC12/dalumat-compliance-demo) | Evidence integrity, multi-tenant authorization, remediation, immutable reports | 9 integration tests + separate browser workflow |
+| [Business Automation Lab](https://github.com/RheyC12/business-automation-lab) | Webhooks, idempotency, executable retries, structured outputs and recovery | 21 passing cases |
+| [RAIDBOUND Demo](https://github.com/RheyC12/raidbound-demo) | Real-time systems, authoritative state, persistent event processing | 28 passing cases |
 
-My flagship full-stack civic technology project. The original operational application supports youth services, events, and administrative workflows. The public portfolio edition is a separate synthetic reconstruction, with isolated services and no real constituent records.
+Test evidence reflects verified December 2026 CI runs. These are synthetic portfolio editions, not production deployments or disclosures of private operational data.
+
+### 01 · SK Digital Youth & Governance Portal
 
 **React · Node.js · Express · PostgreSQL · Prisma · Zod · JWT · Playwright**
 
-[![Frontend CI](https://github.com/RheyC12/sk-governance-portal-frontend/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/RheyC12/sk-governance-portal-frontend/actions)
-[![Backend CI](https://github.com/RheyC12/sk-governance-portal-backend/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/RheyC12/sk-governance-portal-backend/actions)
+[![Frontend CI](https://github.com/RheyC12/sk-governance-portal-frontend/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/RheyC12/sk-governance-portal-frontend/actions/workflows/tests.yml)
+[![Backend CI](https://github.com/RheyC12/sk-governance-portal-backend/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/RheyC12/sk-governance-portal-backend/actions/workflows/tests.yml)
+[![Full-stack CI](https://github.com/RheyC12/sk-governance-portal-frontend/actions/workflows/live-integration.yml/badge.svg?branch=main)](https://github.com/RheyC12/sk-governance-portal-frontend/actions/workflows/live-integration.yml)
 
-<img src="https://raw.githubusercontent.com/RheyC12/sk-governance-portal-frontend/main/docs/screenshots/admin-dashboard.png" alt="SK Governance Portal dashboard using synthetic API fixtures" width="800">
+A synthetic reconstruction of my operational youth-services platform, demonstrating role-aware dashboards, registry search, QR ticketing and assistance workflows.
 
-*Dashboard screenshot captured using synthetic API fixtures; not live constituent information.*
+<img src="https://raw.githubusercontent.com/RheyC12/sk-governance-portal-frontend/main/docs/screenshots/admin-dashboard.png" alt="SK Governance Portal synthetic dashboard" width="760">
 
-- Role-aware dashboards, registry search and pagination, REST API integration, and server-enforced authorization.
-- QR event registration, ticket reissue and invalidation, and attendance replay prevention.
-- PostgreSQL transactions, row-level locking, unique constraints, capacity enforcement, and assistance waitlist promotion.
-- Database isolation guards, validation, structured errors, and reproducible local setup.
+- Server-enforced authorization, JWT expiry, validated REST APIs and paginated search.
+- Ticket reissue and invalidation, attendance replay prevention, capacity enforcement and waitlist promotion.
+- PostgreSQL transactions, row-level locking, unique constraints and isolated test infrastructure.
+- **65 passing tests:** 41 backend, 17 frontend regression, 3 fixture-based browser, 3 live full-stack browser and 1 real JWT-expiry browser test.
 
-**Verified December 2026 test evidence:** 41 backend tests, 17 frontend regression tests, 3 fixture-based browser tests, 3 real full-stack browser tests, and 1 real JWT-expiry browser test passed (65 total). The live browser suite used React, Express, and disposable PostgreSQL in GitHub Actions.
+[Frontend](https://github.com/RheyC12/sk-governance-portal-frontend) · [Backend](https://github.com/RheyC12/sk-governance-portal-backend) · [API documentation](https://github.com/RheyC12/sk-governance-portal-backend/blob/main/docs/api.md) · [Reliability case study](https://github.com/RheyC12/sk-governance-portal-backend/blob/main/docs/reliability-case-study.md) · [Live integration CI](https://github.com/RheyC12/sk-governance-portal-frontend/actions/runs/47065514496)
 
-[Frontend repository](https://github.com/RheyC12/sk-governance-portal-frontend) · [Backend repository](https://github.com/RheyC12/sk-governance-portal-backend) · [API documentation](https://github.com/RheyC12/sk-governance-portal-backend/blob/main/docs/api.md) · [Reliability case study](https://github.com/RheyC12/sk-governance-portal-backend/blob/main/docs/reliability-case-study.md)
+### 02 · Dalumat Compliance Demo
 
-### Dalumat Compliance Demo
+**TypeScript · Node.js · Express · PGlite (embedded PostgreSQL) · Playwright**
 
-A local-first enterprise evidence and controls-review application, independently implemented with fictional organizations, personnel, controls and evidence. It is a portfolio demonstration, not a certified compliance service.
+[![Dalumat CI](https://github.com/RheyC12/dalumat-compliance-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RheyC12/dalumat-compliance-demo/actions/workflows/ci.yml)
 
-**TypeScript · Express 5 · Node.js 22 · PGlite (embedded PostgreSQL) · Playwright · ESLint**
+A local-first evidence and controls-review application with fictional organizations, controls and evidence. It is an engineering demonstration, not a certified compliance service.
 
-[![Dalumat CI](https://github.com/RheyC12/dalumat-compliance-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RheyC12/dalumat-compliance-demo/actions)
+<img src="https://raw.githubusercontent.com/RheyC12/dalumat-compliance-demo/main/docs/screenshots/dashboard.png" alt="Dalumat compliance dashboard with fictional assessment records" width="760">
 
-<img src="https://raw.githubusercontent.com/RheyC12/dalumat-compliance-demo/main/docs/screenshots/dashboard.png" alt="Dalumat compliance dashboard with fictional assessment records" width="800">
+- Organization-scoped authorization, reviewer/client workflows and protected evidence uploads.
+- Transactional evidence revision allocation, idempotent retries, SHA-256 integrity checks and rollback cleanup.
+- Corrective actions, replacement evidence, verified closure, access reconciliation and immutable report snapshots.
+- **9 integration tests passed**, plus a separately verified browser workflow covering evidence submission through finding closure, report verification, tenant separation and mobile layout.
 
-- Organization-scoped authorization, reviewer/client workflows, and protected evidence uploads.
-- Transactional revision allocation, idempotent upload retries, SHA-256 integrity verification and rollback cleanup.
-- Corrective actions, replacement evidence, verified finding closure and deterministic access reconciliation.
-- Repeatable-read report snapshots, historical JSON export and print-ready HTML.
-- Loopback-only runtime, isolated local storage and reproducible setup without Docker or paid services.
+[Repository and setup](https://github.com/RheyC12/dalumat-compliance-demo) · [Workflow screenshots](https://github.com/RheyC12/dalumat-compliance-demo/tree/main/docs/screenshots) · [Verified CI](https://github.com/RheyC12/dalumat-compliance-demo/actions/runs/47086978814)
 
-**Verified December 2026:** 9 integration tests passed with no failures or skips; a separate real browser workflow passed from evidence submission through finding closure and immutable report verification, including tenant separation and mobile layout. Lint, type checking, build, dependency audit and post-merge CI passed.
+### 03 · Business Automation Lab
 
-[Source code, architecture and setup](https://github.com/RheyC12/dalumat-compliance-demo) · [Workflow screenshots](https://github.com/RheyC12/dalumat-compliance-demo/tree/main/docs/screenshots) · [Post-merge CI](https://github.com/RheyC12/dalumat-compliance-demo/actions/runs/47086978814)
+**TypeScript · Node.js · Express · SQLite · Zod · Playwright**
 
-### Business Automation Lab
+[![Automation Lab CI](https://github.com/RheyC12/business-automation-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RheyC12/business-automation-lab/actions/workflows/ci.yml)
 
-A local-first automation engineering lab demonstrating four business workflows: lead qualification, meeting assistance, customer support routing, and failure recovery. All external integrations are simulated, and the deterministic AI fixture is not a live LLM.
+Four local workflows: lead qualification, meeting assistance, customer support routing and failure recovery. External integrations are simulated; AI fixture output is deterministic, not generated by a live LLM.
 
-**TypeScript · Node.js 22 · Express · SQLite · Zod · Playwright**
+<img src="https://raw.githubusercontent.com/RheyC12/business-automation-lab/main/screenshots/dashboard.png" alt="Business Automation Lab synthetic workflow dashboard" width="760">
 
-[![Automation Lab CI](https://github.com/RheyC12/business-automation-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RheyC12/business-automation-lab/actions)
+- Workflow-scoped idempotency, canonical payload fingerprints, conflicting-key rejection and atomic simulated CRM/notification writes.
+- Executable mock-service retries, bounded exponential backoff, Retry-After handling and original-input replay with audit history.
+- Structured AI-output validation, fictional knowledge-base citations, human escalation and redacted displayed logs.
+- **21 passing tests:** 20 unit/API and 1 browser integration. n8n and Make.com examples are provided as unexecuted platform guidance.
 
-<img src="https://raw.githubusercontent.com/RheyC12/business-automation-lab/main/screenshots/dashboard.png" alt="Business Automation Lab dashboard showing synthetic workflow execution" width="800">
+[Repository and setup](https://github.com/RheyC12/business-automation-lab) · [Architecture and API](https://github.com/RheyC12/business-automation-lab/blob/main/docs/architecture.md) · [Engineering case study](https://github.com/RheyC12/business-automation-lab/blob/main/docs/case-study.md) · [Verified CI](https://github.com/RheyC12/business-automation-lab/actions/runs/47104176317)
 
-- Workflow-scoped idempotency keys, canonical payload fingerprints and conflicting-request rejection.
-- Atomic SQLite writes for simulated CRM records, notifications and execution history.
-- Executable mock-service retries with bounded exponential backoff and Retry-After handling.
-- Original-input failed-job replay, replay audit history and duplicate-side-effect prevention.
-- Structured meeting output validation, fictional knowledge-base references and human escalation.
-- Local-only execution, isolated storage, redacted displayed logs and responsive workflow inspection.
+### 04 · RAIDBOUND Demo
 
-**Verified December 2026:** 20 unit/API tests and 1 browser integration test passed with no failures or skips. Lint, type checking, build, dependency audit and post-merge CI passed. The n8n workflow example and Make.com module guide are documentation and have not been executed on their respective platforms.
+**TypeScript · Fastify · React · Phaser 3 · Socket.IO · SQLite · Zod · Vitest · Playwright**
 
-[Source code and setup](https://github.com/RheyC12/business-automation-lab) · [Architecture and API](https://github.com/RheyC12/business-automation-lab/blob/main/docs/architecture.md) · [Engineering case study](https://github.com/RheyC12/business-automation-lab/blob/main/docs/case-study.md) · [Post-merge CI](https://github.com/RheyC12/business-automation-lab/actions/runs/47104176317)
+[![RAIDBOUND CI](https://github.com/RheyC12/raidbound-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RheyC12/raidbound-demo/actions/workflows/ci.yml)
 
-### Selected client and business projects
+A separate, local-only cooperative boss-raid simulator inspired by my livestream game. All player identities, chat and gift events are fictional; no live platform connection or monetary value is involved.
+
+<img src="https://raw.githubusercontent.com/RheyC12/raidbound-demo/main/docs/screenshots/overlay.png" alt="RAIDBOUND read-only game overlay with synthetic players" width="760">
+
+- Server-authoritative damage, hero progression, shared victories and encounter participation rules.
+- Atomic SQLite state updates, persistent event deduplication, conflicting-ID rejection and single victory recording.
+- Socket.IO state revisions, stale snapshot rejection and reconnect synchronization.
+- Authenticated admin simulator, read-only Phaser overlay, loopback restrictions and sensitive-file access protection.
+- **28 passing Linux CI tests:** 25 unit/database and 3 Playwright tests. The Windows local run skipped one symlink test; Linux CI exercised it.
+
+[Repository and setup](https://github.com/RheyC12/raidbound-demo) · [Admin screenshot](https://github.com/RheyC12/raidbound-demo/blob/main/docs/screenshots/admin.png) · [Architecture](https://github.com/RheyC12/raidbound-demo/blob/main/docs/architecture.md) · [Event/API documentation](https://github.com/RheyC12/raidbound-demo/blob/main/docs/events-and-api.md) · [Verified CI](https://github.com/RheyC12/raidbound-demo/actions/runs/47130239480)
+
+## Selected professional and applied work
 
 | Project | Contribution |
 | --- | --- |
-| [Fix Land — Canada](https://fixland.ca/) | Construction and renovation website with service pages, project showcases, and quote requests. |
-| [Pinoy Tourism](https://pinoytourism.com/) | Travel agency website with destination information, holiday packages, and quotation requests. |
-| Markenburg Inventory Reporting System | Internship project covering 2,154 SKUs across a 41-sheet Excel reporting system; also developed a browser-based materials receiving tool. |
+| [Fix Land — Canada](https://fixland.ca/) | Construction and renovation website, service pages, project showcases and quote requests. |
+| [Pinoy Tourism](https://pinoytourism.com/) | Travel agency website, destination information, holiday packages and quotation requests. |
+| Markenburg Inventory Reporting | IT/Data Analyst internship; 41-sheet Excel reporting system for 2,154 SKUs, cycle counts, warehouse utilization and a browser-based materials receiving tool. |
+| AI portfolio chatbot | Gemini API integration through a server-side proxy. |
+| Meeting and lead automation | Make.com, Gemini, Calendar, Notion and Gmail meeting workflow; n8n inquiry capture and notification workflow. |
 
-Private client and operational code remains private. See my [professional portfolio](https://rheyverunque-portfolio.vercel.app/) for additional project context.
+Private client and operational source code remains private. See my [professional portfolio](https://rheyverunque-portfolio.vercel.app/) for project context.
 
-### Independent projects and automation
-
-| Project | Engineering focus |
-| --- | --- |
-| RAIDBOUND | Event-driven interactive livestream game, gift-event integration, admin controls, and event deduplication |
-| AI Portfolio Chatbot | Gemini API integration through a server-side proxy |
-| Meeting Automation | Make.com, Gemini, Google Calendar, Notion, and Gmail integration |
-| Lead Management Automation | n8n workflows for inquiry capture, record creation, and email notifications |
-
-## Technical skills
+## Technical toolkit
 
 | Area | Technologies |
 | --- | --- |
-| Languages | TypeScript, JavaScript, Python, PHP, Java, C++, SQL |
-| Frontend | React, HTML, CSS, Tailwind CSS, Vite |
-| Backend and integrations | Node.js, Express, REST APIs, JWT, webhooks, JSON |
+| Core languages | TypeScript, JavaScript, Python, SQL |
+| Frontend | React, HTML, CSS, Tailwind CSS, Vite, Phaser 3 |
+| Backend & integration | Node.js, Express, Fastify, REST APIs, Socket.IO, JWT, webhooks, JSON, Zod |
 | Databases | PostgreSQL, PGlite, SQLite, MySQL, MongoDB, Prisma |
-| AI-assisted engineering | Claude Code, OpenAI Codex, ChatGPT, Gemini API |
+| AI-assisted development | Claude Code, OpenAI Codex, ChatGPT, Gemini API |
 | Automation | n8n, Make.com, GoHighLevel, Google Apps Script |
-| Quality and developer tools | Node.js test runner, Playwright, Git, GitHub Actions, VS Code |
-| Deployment and local infrastructure | Vercel, Docker Compose configuration |
-| Data analytics | Excel, Google Sheets, SQL, dashboards and data visualization |
+| Testing & delivery | Vitest, Playwright, Node.js test runner, Git, GitHub Actions, Vercel, Docker Compose |
+| Analytics & additional languages | Excel, Google Sheets, dashboards; PHP, Java, C++ |
 
-## How I approach engineering
+## Engineering approach
 
 ```mermaid
 flowchart LR
-    A[Requirements] --> B[Technical plan]
+    A[Requirements] --> B[Design]
     B --> C[AI-assisted implementation]
-    C --> D[Code review]
-    D --> E[Automated tests]
-    E -->|Defect found| C
-    E -->|Verified| F[Documentation and delivery]
+    C --> D[Review and debug]
+    D --> E[Automated verification]
+    E -->|Defect| C
+    E -->|Pass| F[Document and deliver]
 ```
 
-- Translate business requirements into understandable technical designs.
-- Review and debug AI-generated code before accepting it.
-- Validate inputs, enforce authorization on the server, and protect secrets.
-- Use constraints and transactions to maintain database integrity.
-- Work with Git branches, pull requests, CI, and regression tests.
-- Document setup, architecture, trade-offs, and known limitations.
-- Isolate development and testing from operational systems.
+I prioritize understandable code, server-side validation and authorization, data integrity, idempotent integrations, regression tests, safe development environments, reproducible setup and transparent documentation of limitations.
 
-## Education and professional achievements
+## Education and recognition
 
 **Bachelor of Science in Information Technology — Cum Laude**  
 Dr. Yanga's Colleges, Inc. | 2022–2026
@@ -146,12 +149,8 @@ Dr. Yanga's Colleges, Inc. | 2022–2026
 - National and international robotics competition achievements
 - Robotics coaching and technical mentoring experience
 
-## Current focus
-
-Full-stack business applications, AI-assisted software engineering, reliable API integrations, intelligent automation, and continuous improvement in software testing and security.
-
 ## Connect
 
-[Professional portfolio](https://rheyverunque-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/rhey-c10/) · [GitHub repositories](https://github.com/RheyC12?tab=repositories)
+Open to junior software development, full-stack engineering, AI automation and API integration opportunities.
 
-Open to opportunities where software engineering, AI, and business problem-solving come together to deliver practical, reliable solutions.
+[Professional portfolio](https://rheyverunque-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/rhey-c10/) · [Public repositories](https://github.com/RheyC12?tab=repositories)
