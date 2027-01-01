@@ -4,12 +4,15 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { start } from '../server.js';
 
 const capture = process.argv.includes('--capture');
-const server = start(0);
+import { preview } from './preview.js';
+const staticBuild = process.argv.includes('--static');
+const server = staticBuild ? preview() : start(0);
 await new Promise((resolve) => server.once('listening', resolve));
 const url = 'http://127.0.0.1:' + server.address().port;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1024 } });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1024 } });
+  const page = await context.newPage();
   const errors = [];
   page.setDefaultTimeout(5000);
   page.on('pageerror', (e) => errors.push(e.message));
@@ -20,7 +23,10 @@ try {
   const click = async (name) => button(name).click();
   const heading = (name) => page.getByRole('heading', { name, exact: true }).waitFor();
   const visible = (name) => page.getByText(name, { exact: true }).first().waitFor();
-  const state = async () => await (await page.request.get(url + '/api/state')).json();
+  const state = async () =>
+    staticBuild
+      ? page.evaluate(async () => (await import('/transport.js')).request('state'))
+      : await (await page.request.get(url + '/api/state')).json();
   async function fit() {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   }
@@ -33,6 +39,11 @@ try {
   }
   await page.goto(url);
   await heading('Clinic overview');
+  if (staticBuild) {
+    page.on('request', (r) => {
+      if (r.method() !== 'GET' || r.url().includes('/api/')) errors.push(r.url());
+    });
+  }
   await shot('overview');
   await click('7 days');
   assert.equal(await button('7 days').getAttribute('aria-pressed'), 'true');
@@ -87,6 +98,18 @@ try {
   await click('June');
   await visible('Released');
   await shot('report');
+  if (staticBuild) {
+    const other = await page.context().newPage();
+    await other.goto(url);
+    await other.getByRole('heading', { name: 'Clinic overview' }).waitFor({ timeout: 7000 });
+    const baseline = await other.evaluate(async () => (await import('/transport.js')).request('state'));
+    assert.equal(baseline.visits.length, 409);
+    assert.equal(baseline.reports[1].status, 'Closed');
+    assert.equal(baseline.issues.length, 0);
+    assert.equal((await state()).visits.length, 410);
+    await other.close();
+    console.log('PASS · isolated browser sessions and persistence through refresh');
+  }
   console.log('PASS · lead release and real CSV download');
   await click('Reset demo');
   await click('Restore sample data');

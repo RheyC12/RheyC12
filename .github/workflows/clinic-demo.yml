@@ -37,3 +37,5 @@ jobs:
         run: npx playwright install --with-deps chromium --only-shell
       - name: Exercise interactive workflows and responsive layouts
         run: npm run test:browser
+      - name: Test the standalone browser build and session isolation
+        run: npm run test:static

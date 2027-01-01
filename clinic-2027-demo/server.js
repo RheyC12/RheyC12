@@ -7,6 +7,7 @@ const assets = new Map(
   [
     ['/', 'public/index.html', 'text/html'],
     ['/ui.css', 'public/ui.css', 'text/css'],
+    ['/transport.js', 'public/transport.js', 'text/javascript'],
     ['/app.js', 'public/app.js', 'text/javascript'],
     [
       '/inter.woff2',

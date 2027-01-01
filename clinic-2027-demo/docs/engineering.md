@@ -16,14 +16,22 @@ The client receives a successful response, deliberately discards it and presents
 ## Request lifecycle
 
 1. The browser generates a UUID when the user submits a new action. It keeps the selected role, body, key and current database instance together in memory until a definitive response arrives.
-2. The server checks the instance and validates the request envelope. It compares requests by action, role and sorted body entries. The allowed bodies contain only scalar values.
+2. The clinic logic checks the instance and validates the request envelope. It compares requests by action, role and sorted body entries. The allowed bodies contain only scalar values.
 3. SQLite starts an immediate transaction. A matching receipt returns its saved result. A key used for a different request yields HTTP 409.
 4. On a new key the domain code validates the action, changes the relevant rows and inserts the receipt in the same transaction. A failure rolls both changes back.
 5. A reset builds a fresh database with a new instance ID. A request from a stale tab cannot replay an old action into the new dataset.
 
 This protects a retry that retains its key. A new submission has a new key, even if it has identical fields. Refreshing the page discards the pending key. The simulation has no offline queue, persistent session or cross-process coordination.
 
-## Data and API
+## Two ways to run the same workflows
+
+The published build uses [sql.js in WebAssembly](../web/sqlite.js) to run the same SQLite schema, generator, validation, transactions and reports directly in the browser. The [browser adapter](../web/transport.js) keeps a per-tab journal of successful synthetic actions in session storage. A refresh replays them against a fresh database. Reset clears that journal. If session storage is blocked, the demo still works in memory and changes may disappear on refresh. A duplicated tab may inherit an initial copy but subsequent edits are independent.
+
+The browser generates CSV files in memory. Clinic actions and searches never require an API request in this version. The hosting provider serves the static files. Role selection is an interactive example and anyone can inspect or alter their own local state. Only use fictional inputs.
+
+Build with `npm ci` and `npm run build` from the demo directory. [The build script](../web/build.js) copies an explicit list of assets into `dist/`. Serve that directory at the domain root over HTTPS. Run `npm run test:static` to test the built files on a temporary loopback server, including a second independent tab.
+
+## Local Node version and API
 
 The browser loads a snapshot from the local Node server. All mutations use JSON. The SQLite database contains visits, supply lots, stock issues, receipts and released summaries. Employee and category choices come from a fixed generator. There is no workbook import, external service, credential store or private database connection.
 

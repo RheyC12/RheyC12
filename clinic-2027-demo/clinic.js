@@ -1,5 +1,4 @@
-import { DatabaseSync } from 'node:sqlite';
-import { randomUUID } from 'node:crypto';
+import { DatabaseSync } from './sqlite.js';
 
 export const today = '2027-07-21';
 export const months = ['2027-07', '2027-06'];
@@ -70,7 +69,7 @@ export function createClinic() {
     CREATE TABLE receipts (token TEXT PRIMARY KEY, request TEXT NOT NULL, result TEXT NOT NULL);
     CREATE TABLE releases (month TEXT PRIMARY KEY, summary TEXT NOT NULL);
   `);
-  const epoch = randomUUID();
+  const epoch = crypto.randomUUID();
   function transaction(fn) {
     db.exec('BEGIN IMMEDIATE');
     try {

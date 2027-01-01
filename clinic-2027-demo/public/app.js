@@ -1,3 +1,4 @@
+import { request, reportURL, browserOnly } from './transport.js';
 const $ = (s) => document.querySelector(s);
 const dialog = $('dialog');
 const icons = {
@@ -54,17 +55,6 @@ function notify(msg) {
   $('#toast').textContent = msg;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => ($('#toast').textContent = ''), 3800);
-}
-async function request(path, body) {
-  const r = await fetch(
-    '/api/' + path,
-    body
-      ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
-      : {},
-  );
-  const data = await r.json();
-  if (!r.ok) throw Object.assign(new Error(data.error), { status: r.status });
-  return data;
 }
 async function load() {
   db = await request('state');
@@ -251,7 +241,7 @@ function reports() {
       .map(([k, n]) => `<div>${k}<strong>${n}</strong></div>`)
       .join('')}</div>
     <div class="groups">${[d.categories, d.outcomes].map((a, i) => `<div><h2>${i ? 'Outcomes' : 'Reasons'}</h2>${a.map((v) => `<div>${v.label}<b>${v.count}</b></div>`).join('')}</div>`).join('')}</div>
-    ${!month ? '' : status === 'Released' ? `<a class="primary" href="/api/summary.csv">${icon('download')} Download CSV</a>` : role === 'Lead' ? '<button class="primary" data-action="release">Release report</button>' : '<button data-action="role">Switch demo role</button>'}</div></section>`;
+    ${!month ? '' : status === 'Released' ? `<a class="primary" download="synthetic-june-2027.csv" href="${reportURL()}">${icon('download')} Download CSV</a>` : role === 'Lead' ? '<button class="primary" data-action="release">Release report</button>' : '<button data-action="role">Switch demo role</button>'}</div></section>`;
 }
 function modal(title, content) {
   dialog.innerHTML = `<div class="title"><h2 id="modal-title">${title}</h2><button aria-label="Close" data-action="close">${icon('close')}</button></div><div class="pad">${content}</div>`;
@@ -296,7 +286,7 @@ async function submit(action, body, simulate = false) {
 }
 async function sendAttempt(simulate = false) {
   const { action, payload } = pending;
-  modal('Saving…', '<p>Waiting for the local server.</p>');
+  modal('Saving…', '<p>Confirming the change.</p>');
   const close = dialog.querySelector('button');
   close.disabled = true;
   dialog.oncancel = (e) => e.preventDefault();
@@ -424,19 +414,25 @@ document.addEventListener('click', async (e) => {
     case 'role':
       modal(
         'Switch demo role',
-        '<p>Role previews simulate permissions. All records are fictional and shared across local tabs.</p><button data-role="Nurse">Nurse</button> <button data-role="Lead">Clinic lead</button>',
+        '<p>Role previews simulate permissions. All records are fictional. ' +
+          (browserOnly ? 'Your changes stay in this tab.' : 'Local tabs share the same records.') +
+          '</p><button data-role="Nurse">Nurse</button> <button data-role="Lead">Clinic lead</button>',
       );
       break;
     case 'help':
       modal(
         'Demo guide',
-        '<h2>Try a lost receipt</h2><p>Choose New visit, pick a fictional employee and turn on Simulate lost confirmation. Save once, then retry. The same visit code comes back.</p><h2>Explore monthly reports</h2><p>Choose Reports → June. Switch to Clinic lead, release the summary and download the CSV.</p><p>The demo clock is fixed. Reset demo restores all sample data for this local server.</p>',
+        '<h2>Try a lost receipt</h2><p>Choose New visit, pick a fictional employee and turn on Simulate lost confirmation. Save once, then retry. The same visit code comes back.</p><h2>Explore monthly reports</h2><p>Choose Reports → June. Switch to Clinic lead, release the summary and download the CSV.</p><p>The demo clock is fixed. Reset demo restores the sample records ' +
+          (browserOnly ? 'in this tab only.' : 'for everyone using this local server.') +
+          '</p>',
       );
       break;
     case 'reset':
       modal(
         'Reset demo?',
-        '<p>This replaces all practice changes for everyone using this local demo. The original fictional dataset will be restored.</p><button class="primary" data-action="confirm-reset">Restore sample data</button>',
+        '<p>This replaces all practice changes ' +
+          (browserOnly ? 'in this tab.' : 'for everyone using this local demo.') +
+          ' The original fictional dataset will be restored.</p><button class="primary" data-action="confirm-reset">Restore sample data</button>',
       );
       break;
     case 'confirm-reset':
@@ -452,11 +448,11 @@ document.addEventListener('click', async (e) => {
     // Refresh even if a second tab has already reset the demo.
     case 'refresh':
       dialog.close();
-      load().catch(() => notify('Local server unavailable. Reload to retry.'));
+      load().catch(() => notify('Unable to load the demo. Reload to retry.'));
       break;
   }
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') document.body.classList.remove('expanded');
 });
-load().catch(() => ($('#app').textContent = 'Start the local server and refresh this page.'));
+load().catch(() => ($('#app').textContent = 'Could not open the demo. Please refresh this page.'));
