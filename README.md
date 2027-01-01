@@ -11,7 +11,7 @@
 
 I build reliable software and automation for practical business and operational problems. My experience spans freelance web development, civic technology, inventory analytics, AI-assisted development, business process automation, and robotics.
 
-For [**CLINIC 2027**](https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo), I turned an Excel-based clinic tracker into a web app where nurses can record visits, track follow-ups and prepare monthly reports.
+For [**CLINIC 2027**](https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo), I turned an Excel-based clinic tracker into a web app where nurses can record visits, track follow-ups and prepare monthly reports. [**Try the live demo**](https://clinic-2027-demo.onrender.com/) with fictional records. No sign-in or installation required.
 
 I use AI to accelerate implementation while retaining responsibility for requirements, architecture, code review, debugging, security boundaries, testing, and documentation.
 
@@ -29,7 +29,7 @@ I use AI to accelerate implementation while retaining responsibility for require
 | [Dalumat Compliance Demo](https://github.com/RheyC12/dalumat-compliance-demo) | Evidence integrity, multi-tenant authorization, remediation, immutable reports | 9 integration tests + separate browser workflow |
 | [Business Automation Lab](https://github.com/RheyC12/business-automation-lab) | Webhooks, idempotency, executable retries, structured outputs and recovery | 21 passing cases |
 | [RAIDBOUND Demo](https://github.com/RheyC12/raidbound-demo) | Real-time systems, authoritative state, persistent event processing | 28 passing cases |
-| [CLINIC 2027 Demo](https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo) | Duplicate prevention, follow-ups, stock control and monthly reports | 14 Node tests + 4 browser journeys |
+| [CLINIC 2027 Demo](https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo) · [Live demo](https://clinic-2027-demo.onrender.com/) | Duplicate prevention, follow-ups, stock control and monthly reports | 14 Node tests + 4 browser journeys |
 
 All five demos use synthetic data. The total includes 123 cases across the first four projects and 14 Node tests for the CLINIC 2027 demo. The original clinic application has its own private test suite.
 
@@ -106,18 +106,20 @@ A separate, local-only cooperative boss-raid simulator inspired by my livestream
 
 ### 05 · CLINIC 2027
 
-**Node.js · SQLite · JavaScript · SVG · Playwright**
+**Node.js · SQLite · WebAssembly · JavaScript · SVG · Playwright**
+
+[**Launch CLINIC 2027**](https://clinic-2027-demo.onrender.com/) · [Walkthrough](https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo#try-the-demo)
 
 [![CLINIC 2027 demo CI](https://github.com/RheyC12/RheyC12/actions/workflows/clinic-demo.yml/badge.svg?branch=main)](https://github.com/RheyC12/RheyC12/actions/workflows/clinic-demo.yml)
 
-A nurse saves a visit, but the connection drops before the confirmation appears. In my [public demo](https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo#try-the-demo), you can simulate that failure, retry the save and verify that only one visit exists.
+A nurse saves a visit, but the connection drops before the confirmation appears. Choose **New visit**, select a fictional employee and check **Simulate lost confirmation**. Save, then retry to recover the original receipt. The live demo keeps your changes in your browser tab.
 
-<a href="https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo"><img src="https://raw.githubusercontent.com/RheyC12/RheyC12/main/clinic-2027-demo/docs/screenshots/overview.png" alt="CLINIC 2027 dashboard with synthetic visit trends, open follow-ups and stock alerts" width="760"></a>
+<a href="https://clinic-2027-demo.onrender.com/"><img src="https://raw.githubusercontent.com/RheyC12/RheyC12/main/clinic-2027-demo/docs/screenshots/overview.png" alt="CLINIC 2027 dashboard with synthetic visit trends, open follow-ups and stock alerts" width="760"></a>
 
 - **Visit receipts.** A single SQLite transaction saves the visit and the receipt. A retry with the same request returns the original code.
 - **Inventory.** Two requests compete for the last unit of a supply. The automated test verifies that only one succeeds.
 - **Monthly reporting.** Switch to the clinic lead preview to release a closed month and download an aggregate CSV.
-- **Public demo tests.** 14 Node tests and four Playwright journeys cover these workflows and mobile layouts.
+- **Public demo tests.** 14 Node tests and four Playwright journeys cover both the local and hosted builds. A separate check verifies session isolation.
 
 [Code and setup](https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo) · [Mobile screenshot](https://github.com/RheyC12/RheyC12/blob/main/clinic-2027-demo/docs/screenshots/phone.png) · [Engineering notes](https://github.com/RheyC12/RheyC12/blob/main/clinic-2027-demo/docs/engineering.md) · [Tests](https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo/tests) · [CI runs](https://github.com/RheyC12/RheyC12/actions/workflows/clinic-demo.yml)
 
