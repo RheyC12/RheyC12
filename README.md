@@ -11,14 +11,14 @@
 
 I build reliable software and automation for practical business and operational problems. My experience spans freelance web development, civic technology, inventory analytics, AI-assisted development, business process automation, and robotics.
 
-For [**CLINIC 2027**](#05--clinic-2027), I turned an Excel-based clinic tracker into a web app where nurses can record visits, track follow-ups and prepare monthly reports.
+For [**CLINIC 2027**](https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo), I turned an Excel-based clinic tracker into a web app where nurses can record visits, track follow-ups and prepare monthly reports.
 
 I use AI to accelerate implementation while retaining responsibility for requirements, architecture, code review, debugging, security boundaries, testing, and documentation.
 
 | Engineering evidence | Business impact and recognition |
 | --- | --- |
-| **5 featured projects** across 5 public repositories and 1 private repository | Original SK platform supports a registry of **563 registered youth** |
-| **123 passing CI tests** across public projects and **231 passing local tests** for CLINIC 2027 | Inventory reporting covering **2,154 SKUs**; estimated **60% reduction** in manual reporting effort |
+| **5 featured projects** with public demos and automated tests | Original SK platform supports a registry of **563 registered youth** |
+| **137 automated test cases** across five demos, plus separate browser workflows | Inventory reporting covering **2,154 SKUs**; estimated **60% reduction** in manual reporting effort |
 | **BS Information Technology, Cum Laude** | **PSITE Region 3 Most Outstanding ITE Student Excellence Award (2026)**; national and international robotics achievements |
 
 ## Featured engineering projects
@@ -29,9 +29,9 @@ I use AI to accelerate implementation while retaining responsibility for require
 | [Dalumat Compliance Demo](https://github.com/RheyC12/dalumat-compliance-demo) | Evidence integrity, multi-tenant authorization, remediation, immutable reports | 9 integration tests + separate browser workflow |
 | [Business Automation Lab](https://github.com/RheyC12/business-automation-lab) | Webhooks, idempotency, executable retries, structured outputs and recovery | 21 passing cases |
 | [RAIDBOUND Demo](https://github.com/RheyC12/raidbound-demo) | Real-time systems, authoritative state, persistent event processing | 28 passing cases |
-| [CLINIC 2027](#05--clinic-2027) · Private | Nurse workflows, Excel migration, role-based access and reporting | 231 local tests + 2,078 Excel reference checks |
+| [CLINIC 2027 Demo](https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo) | Duplicate prevention, follow-ups, stock control and monthly reports | 14 Node tests + 4 browser journeys |
 
-The four public projects were tested in CI in December 2026. I tested CLINIC 2027 locally on Windows. All five demonstrations use synthetic data.
+All five demos use synthetic data. The total includes 123 cases across the first four projects and 14 Node tests for the CLINIC 2027 demo. The original clinic application has its own private test suite.
 
 ### 01 · SK Digital Youth & Governance Portal
 
@@ -106,15 +106,29 @@ A separate, local-only cooperative boss-raid simulator inspired by my livestream
 
 ### 05 · CLINIC 2027
 
-**React · TypeScript · Node.js · Express · PostgreSQL · Prisma · Playwright**
+**Node.js · SQLite · JavaScript · SVG · Playwright**
 
-A nurse clicks **Save visit**, but the connection drops before the confirmation appears. I designed CLINIC 2027 so the nurse can safely retry.
+[![CLINIC 2027 demo CI](https://github.com/RheyC12/RheyC12/actions/workflows/clinic-demo.yml/badge.svg?branch=main)](https://github.com/RheyC12/RheyC12/actions/workflows/clinic-demo.yml)
 
-- **Duplicate prevention.** Each save has a unique request key. If the first save succeeded, a retry returns the original receipt without creating a second visit.
-- **Excel migration and reporting.** Nurses can review seven charts, six KPI cards and eight trend tables. Clinic leads can approve monthly reports for PDF, Excel and CSV export.
-- **Recovery testing.** I restored an encrypted backup in an isolated database and verified that replaying a downtime entry preserved closed monthly totals.
+A nurse saves a visit, but the connection drops before the confirmation appears. In my [public demo](https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo#try-the-demo), you can simulate that failure, retry the save and verify that only one visit exists.
 
-**231 local tests passed** across 39 unit, 83 integration and 109 browser cases. I also ran **2,078 separate Excel reference checks** using fictional records.
+<a href="https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo"><img src="https://raw.githubusercontent.com/RheyC12/RheyC12/main/clinic-2027-demo/docs/screenshots/overview.png" alt="CLINIC 2027 dashboard with synthetic visit trends, open follow-ups and stock alerts" width="760"></a>
+
+- **Visit receipts.** A single SQLite transaction saves the visit and the receipt. A retry with the same request returns the original code.
+- **Inventory.** Two requests compete for the last unit of a supply. The automated test verifies that only one succeeds.
+- **Monthly reporting.** Switch to the clinic lead preview to release a closed month and download an aggregate CSV.
+- **Public demo tests.** 14 Node tests and four Playwright journeys cover these workflows and mobile layouts.
+
+[Code and setup](https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo) · [Mobile screenshot](https://github.com/RheyC12/RheyC12/blob/main/clinic-2027-demo/docs/screenshots/phone.png) · [Engineering notes](https://github.com/RheyC12/RheyC12/blob/main/clinic-2027-demo/docs/engineering.md) · [Tests](https://github.com/RheyC12/RheyC12/tree/main/clinic-2027-demo/tests) · [CI runs](https://github.com/RheyC12/RheyC12/actions/workflows/clinic-demo.yml)
+
+<details>
+<summary>Original private project · Excel migration, reporting and recovery</summary>
+
+I built the full application with React, TypeScript, Express, PostgreSQL and Prisma. Nurses can review seven charts, six KPI cards and eight trend tables. Clinic leads can approve monthly reports for PDF, Excel and CSV export. I also restored an encrypted backup in an isolated database and verified that replaying a downtime entry preserved closed monthly totals.
+
+The private application passed **231 local tests** across 39 unit, 83 integration and 109 browser cases. I also ran **2,078 separate Excel reference checks** using fictional records.
+
+</details>
 
 ## Selected professional and applied work
 

@@ -1,0 +1,39 @@
+name: CLINIC 2027 demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'clinic-2027-demo/**'
+      - '.github/workflows/clinic-demo.yml'
+  pull_request:
+    paths:
+      - 'clinic-2027-demo/**'
+      - '.github/workflows/clinic-demo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: clinic-2027-demo
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Test clinic logic and HTTP boundaries
+        run: npm test
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium --only-shell
+      - name: Exercise interactive workflows and responsive layouts
+        run: npm run test:browser
