@@ -1,5 +1,5 @@
 <h1 align="center">Rhey Christian S. Verunque</h1>
-<p align="center"><strong>AI-Assisted Software Developer | Full-Stack Development | AI & Business Automation</strong></p>
+<p align="center"><strong> Software Developer | Full-Stack Development | AI & Business Automation</strong></p>
 <p align="center">Philippines · BS Information Technology, Cum Laude · Open to software engineering and automation opportunities</p>
 
 <p align="center">
